@@ -1,0 +1,22 @@
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# PyCharm
+.idea/
+
+# Resultados gerados
+resultados/*
+
+# Mantém a pasta resultados no GitHub
+!resultados/.gitkeep
+
+# Arquivos temporários
+*.log
+.DS_Store
+Thumbs.db
