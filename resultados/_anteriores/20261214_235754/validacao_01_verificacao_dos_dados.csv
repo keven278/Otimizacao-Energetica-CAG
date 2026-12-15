@@ -1,0 +1,17 @@
+﻿Verificacao;Resultado;Detalhe
+Colunas esperadas presentes;OK;todas presentes
+Número de observações = 8.760;OK;8760 linhas
+Valores ausentes;OK;0 células vazias
+Datas duplicadas;OK;0 duplicatas
+Continuidade horária (passo de 1 h);OK;0 saltos diferentes de 1 h
+Ano simulado = 2026;OK;anos encontrados: [2026]
+Mes coerente com Data_Hora;OK;
+Dia_Ano coerente com Data_Hora;OK;
+Hora coerente com Data_Hora;OK;
+Dia_Semana coerente com Data_Hora;OK;
+Posto tarifário = regra 'seg-sex, 18h-20h59';OK;"0 divergências; 783 h de ponta"
+Tarifa_kWh coerente com Posto e com a aba Curvas_COP;OK;0 divergências
+Demanda <= capacidade instalada total;OK;"0 h acima de 5,275.3 kWt; carga máxima = 4,264.67 kWt (1,212.6 TR)"
+Demanda > 0 em todas as horas;OK;carga mínima = 570.87 kWt
+Demanda >= carga mínima do menor chiller (PLR_min x C1);OK;
+Feriados em dia útil classificados como Ponta;INFORMATIVO;"11 datas (classificação do professor MANTIDA; apenas sinalizada)"

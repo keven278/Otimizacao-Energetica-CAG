@@ -1,0 +1,38 @@
+﻿Arquivo;Descricao;Existe;Tamanho_KB;Dentro_de_resultados;Status
+resultados/horario_estrategia_A_sequencial.csv;Resultados horários (8.760 h) da Estratégia A - Sequencial;True;2754,7;True;OK
+resultados/horario_estrategia_B_igualitaria.csv;Resultados horários (8.760 h) da Estratégia B - Igualitária;True;2327,7;True;OK
+resultados/horario_estrategia_C_proporcional.csv;Resultados horários (8.760 h) da Estratégia C - Proporcional;True;3125,2;True;OK
+resultados/horario_estrategia_D_otimizada.csv;Resultados horários (8.760 h) da Estratégia D - Otimizada;True;2358,6;True;OK
+resultados/horario_ponta_4estrategias.csv;Vetor horário (8.760 h) de potência das 4 estratégias, com posto tarifário e tarifa (análise de horário de ponta);True;1096,1;True;OK
+resultados/grafico_01_consumo_mensal.png;Gráfico 1 - consumo mensal (MWh/mês) das 4 estratégias;True;113,9;True;OK
+resultados/grafico_02_consumo_anual.png;Gráfico 2 - consumo anual (ano completo e horas comuns);True;83,5;True;OK
+resultados/grafico_03_custo_anual.png;Gráfico 3 - custo anual (ano completo e horas comuns);True;87,0;True;OK
+resultados/grafico_04_curvas_cop_x_plr.png;Gráfico 4 - curvas COP x PLR dos 3 chillers;True;97,4;True;OK
+resultados/grafico_05_faixas_operacao_por_estrategia.png;Gráfico 5 - faixas reais de operação sobre as curvas COP x PLR;True;230,8;True;OK
+resultados/grafico_06_comparacao_potencia.png;Gráfico 6 - comparação da potência elétrica (horas comuns);True;167,6;True;OK
+resultados/grafico_07_sensibilidade_custos.png;Gráfico 7 - custo anual nos cenários de sensibilidade;True;44,6;True;OK
+resultados/tabela_01_comparativa_anual.csv;"Tabela comparativa anual (4 estratégias; B = só horas atendidas)";True;1,0;True;OK
+resultados/tabela_02_estrategia_B_horas_atendidas.csv;Estratégia B: horas atendidas/não atendidas, consumo e custo nas horas viáveis;True;0,9;True;OK
+resultados/tabela_03_comparacao_horas_comuns.csv;Comparação das 4 estratégias nas horas comuns;True;0,7;True;OK
+resultados/tabela_04_consumo_mensal_MWh.csv;Consumo mensal (MWh/mês) por estratégia;True;1,0;True;OK
+resultados/tabela_05_custo_mensal_reais.csv;Custo mensal (R$/mês) por estratégia;True;1,0;True;OK
+resultados/tabela_06_consumo_mensal_horas_comuns_MWh.csv;Consumo mensal (MWh) nas horas comuns;True;1,0;True;OK
+resultados/tabela_07_operacao_chillers.csv;Partidas, horas de funcionamento e PLR de cada chiller por estratégia;True;2,0;True;OK
+resultados/tabela_08_horas_nao_atendidas.csv;Horas não atendidas por estratégia e motivo;True;0,1;True;OK
+resultados/regressao_01_horaria_coeficientes.csv;Regressão horária: coeficientes, erro padrão, p-valores;True;0,5;True;OK
+resultados/regressao_02_horaria_estatisticas.csv;Regressão horária: R2, R2 ajustado, erro padrão, F, Durbin-Watson;True;0,2;True;OK
+resultados/regressao_03_diaria_coeficientes.csv;Regressão diária: coeficientes, erro padrão, p-valores;True;0,5;True;OK
+resultados/regressao_04_diaria_estatisticas.csv;Regressão diária: R2, R2 ajustado, erro padrão, F, Durbin-Watson;True;0,2;True;OK
+resultados/regressao_05_ide_por_estrategia.csv;Indicador de desempenho energético (kWh/t) por estratégia;True;0,3;True;OK
+resultados/regressao_06_economia_ajustada_linha_de_base.csv;Economia ajustada pela linha de base (IPMVP);True;0,5;True;OK
+resultados/regressao_07_resumo_statsmodels.txt;Saída completa do statsmodels (horária e diária);True;4,2;True;OK
+resultados/sensibilidade_01_resumo_cenarios.csv;Sensibilidade: consumo, custo e economias por cenário;True;3,1;True;OK
+resultados/sensibilidade_02_variacao_frente_ao_original.csv;Sensibilidade: variação de consumo e custo frente ao cenário original;True;0,9;True;OK
+resultados/sensibilidade_03_operacao_chiller1.csv;Sensibilidade: uso do Chiller 1 nos cenários;True;0,9;True;OK
+resultados/sensibilidade_04_horario_cenarioB_D_reotimizada.csv;Cenário B (COP Chiller 1 -10%): resultados horários da D reotimizada;True;2359,8;True;OK
+resultados/validacao_01_verificacao_dos_dados.csv;Verificação dos dados de entrada;True;1,0;True;OK
+resultados/validacao_02_feriados_classificados_como_ponta.csv;Feriados em dia útil classificados como Ponta (sinalizados, não corrigidos);True;0,7;True;OK
+resultados/validacao_03_testes_automaticos.csv;Resultado dos testes automáticos do simulador;True;4,6;True;OK
+resultados/premissas_e_limitacoes.csv;Decisões, hipóteses e limitações;True;3,5;True;OK
+resultados/relatorio_resultados.xlsx;Relatório Excel com todas as tabelas (indicadores mensais e anuais, regressão, sensibilidade);True;33,4;True;OK
+resultados/resumo_execucao.txt;Resumo textual da execução (tabelas principais, regressão, sensibilidade);True;6,8;True;OK

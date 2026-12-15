@@ -1,0 +1,15 @@
+﻿Indicador;Valor;Unidade
+Horas atendidas (B);7939,0;h
+Percentual de horas atendidas;90,62785388127854;%
+Horas NÃO atendidas (sem divisão igual viável);821,0;h
+Percentual de horas não atendidas;9,372146118721462;%
+Carga térmica mínima nas horas não atendidas;3516,86;kWt
+Energia térmica demandada no ano;21427,07808;MWh térmicos
+Energia térmica NÃO entregue pela B;3039,8235499999996;MWh térmicos
+Percentual da energia térmica não entregue;14,186831907974266;%
+Consumo elétrico da B nas horas atendidas;3066,409790630939;MWh
+Custo da B nas horas atendidas;2168498,9534355514;R$
+Consumo da A nessas MESMAS horas (referência);3387,567290001068;MWh
+Custo da A nessas MESMAS horas (referência);2398864,7726796796;R$
+Consumo da B nas horas atendidas - consumo da A nas mesmas horas;-321,15749937012924;MWh
+Custo da B nas horas atendidas - custo da A nas mesmas horas;-230365,8192441282;R$
