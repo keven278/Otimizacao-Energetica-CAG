@@ -23,6 +23,7 @@ projeto funciona em qualquer computador/pasta. A pasta ``resultados/`` é criada
 
 Padrão de nomes (arquivos SEMPRE com o mesmo nome a cada execução, pois o cálculo é determinístico):
     horario_estrategia_<A|B|C|D>_<nome>.csv   resultados das 8.760 horas de cada estratégia
+    horario_ponta_4estrategias.csv            vetor horário de potência das 4 estratégias (análise de ponta)
     tabela_NN_<assunto>.csv                  tabelas anuais, mensais, operação, não atendimento
     regressao_NN_<assunto>.csv/.txt          linha de base energética (OLS)
     sensibilidade_NN_<assunto>.csv           análise de sensibilidade
@@ -64,6 +65,7 @@ PASTA_RESULTADOS = os.path.join(PASTA_PROJETO, "resultados")
 PASTA_ANTERIORES = os.path.join(PASTA_RESULTADOS, "_anteriores")
 FATOR_AUMENTO_TARIFA = 1.10     # Cenário A: +10% nas tarifas de ponta e fora de ponta
 FATOR_COP_CHILLER_1 = 0.90      # Cenário B: COP do Chiller 1 reduzido em 10%
+N_CHILLERS = 3                  # número de chillers do projeto (usado na exportação horária)
 NOMES_HORARIO = {
     "A": "horario_estrategia_A_sequencial.csv",
     "B": "horario_estrategia_B_igualitaria.csv",
@@ -232,6 +234,20 @@ def main() -> int:
     for chave in ORDEM:
         salvar_csv(resultados[chave], NOMES_HORARIO[chave],
                    f"Resultados horários (8.760 h) da Estratégia {NOMES_ESTRATEGIAS[chave]}")
+
+    # >>> ANÁLISE DE HORÁRIO DE PONTA: exportação do vetor horário das 4 estratégias <<<
+    # Gera resultados/horario_ponta_4estrategias.csv (8.760 linhas) com posto tarifário,
+    # tarifa e potência total de cada estratégia. Não altera nenhuma lógica de despacho.
+    print("\n2.1) Exportando vetor horário para análise de horário de ponta...")
+    caminho_saida_ponta = os.path.join(PASTA_RESULTADOS, "horario_ponta_4estrategias.csv")
+    analise.exportar_horario_ponta(
+        resultados=resultados,
+        n_chillers=N_CHILLERS,
+        caminho_perfil=CAMINHO_EXCEL,
+        caminho_saida=caminho_saida_ponta,
+    )
+    ARQUIVOS_GERADOS.append((caminho_saida_ponta,
+                             "Vetor horário (8.760 h) de potência das 4 estratégias, com posto tarifário e tarifa (análise de horário de ponta)"))
 
     # Indicadores
     print("3) Calculando indicadores...")

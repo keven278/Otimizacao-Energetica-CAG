@@ -202,6 +202,51 @@ def tabela_operacao_chillers(resultados: dict, n_chillers: int = 3) -> pd.DataFr
             })
     return pd.DataFrame(linhas)
 
+# ============================================================
+# EXPORTAÇÃO HORÁRIA PARA ANÁLISE DE HORÁRIO DE PONTA
+# Função (não executa no import): recebe `resultados` e `n_chillers`
+# como parâmetros e grava um CSV com 8.760 linhas.
+# ============================================================
+def exportar_horario_ponta(resultados: dict,
+                           n_chillers: int = 3,
+                           caminho_perfil: str = "Dados_CAG_8760h_Completo.xlsx",
+                           caminho_saida: str = "saida_horaria.csv") -> pd.DataFrame:
+    """Gera ``saida_horaria.csv`` com uma coluna de potência total por estratégia.
+
+    Não altera nenhuma lógica de despacho; apenas lê os DataFrames já calculados em
+    ``resultados`` e a série horária do professor (posto tarifário e tarifa).
+
+    Parâmetros
+    ----------
+    resultados : dict
+        Mapa chave -> DataFrame horário (chaves em ``ORDEM``).
+    n_chillers : int
+        Número de chillers (usado para somar ``Pot_C{i}_kWe``).
+    caminho_perfil : str
+        Caminho da planilha do professor com a aba ``Perfil_Horario_8760h``.
+    caminho_saida : str
+        Caminho do CSV a ser gravado.
+
+    Retorna
+    -------
+    pd.DataFrame
+        O próprio DataFrame exportado (8.760 linhas).
+    """
+    df_perfil = pd.read_excel(caminho_perfil, sheet_name="Perfil_Horario_8760h")
+    saida = pd.DataFrame({
+        "Data_Hora": df_perfil["Data_Hora"].values,
+        "Posto_Tarifario": df_perfil["Posto_Tarifario"].values,
+        "Tarifa_kWh": df_perfil["Tarifa_kWh"].values,
+    })
+    for chave in ORDEM:
+        df = resultados[chave]
+        cols_pot = [f"Pot_C{i}_kWe" for i in range(1, n_chillers + 1)]
+        P_total = df[cols_pot].sum(axis=1)
+        saida[f"P_{chave}_kW"] = P_total.values
+        saida[f"Atendida_{chave}"] = df["Atendida"].values
+    saida.to_csv(caminho_saida, index=False)
+    print("saida_horaria.csv gerado:", len(saida), "linhas")
+    return saida
 
 def tabela_nao_atendimento(resultados: dict) -> pd.DataFrame:
     """Lista, por estratégia e por motivo, as horas não atendidas (transparência total)."""
