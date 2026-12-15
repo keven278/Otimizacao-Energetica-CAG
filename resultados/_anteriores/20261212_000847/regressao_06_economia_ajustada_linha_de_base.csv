@@ -1,0 +1,8 @@
+﻿Descricao;Valor
+Consumo previsto pela linha de base (MWh);3931,5338075046466
+Consumo real da Estratégia A (MWh);3931,533807504643
+Erro da linha de base no ano (%);9,253332122306611e-14
+Economia ajustada da C - Proporcional = previsto - medido (MWh);177,69000134936277
+Economia ajustada da C - Proporcional (%);4,519610158513251
+Economia ajustada da D - Otimizada = previsto - medido (MWh);518,9901274700401
+Economia ajustada da D - Otimizada (%);13,20070366632417

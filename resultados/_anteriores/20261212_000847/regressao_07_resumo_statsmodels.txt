@@ -1,0 +1,61 @@
+REGRESSÃO HORÁRIA (statsmodels OLS)
+E_base = -138.9487 +14.2454 x T_ext +3.2276 x P_prod
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            Energia_kWh   R-squared:                       0.988
+Model:                            OLS   Adj. R-squared:                  0.988
+Method:                 Least Squares   F-statistic:                 3.478e+05
+Date:                Fri, 11 Dec 2026   Prob (F-statistic):               0.00
+Time:                        23:46:10   Log-Likelihood:                -36470.
+No. Observations:                8760   AIC:                         7.295e+04
+Df Residuals:                    8757   BIC:                         7.297e+04
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+==================================================================================
+                     coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------
+const           -138.9487      0.824   -168.571      0.000    -140.564    -137.333
+Temp_Externa_C    14.2454      0.035    411.914      0.000      14.178      14.313
+Producao_ton_h     3.2276      0.006    511.425      0.000       3.215       3.240
+==============================================================================
+Omnibus:                       26.394   Durbin-Watson:                   1.726
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               31.607
+Skew:                           0.063   Prob(JB):                     1.37e-07
+Kurtosis:                       3.266   Cond. No.                         402.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+REGRESSÃO DIÁRIA (statsmodels OLS)
+E_base = -3522.6221 +345.9264 x T_ext +3.2781 x P_prod
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              E_kWh_dia   R-squared:                       0.998
+Model:                            OLS   Adj. R-squared:                  0.998
+Method:                 Least Squares   F-statistic:                 9.794e+04
+Date:                Fri, 11 Dec 2026   Prob (F-statistic):               0.00
+Time:                        23:46:10   Log-Likelihood:                -2142.8
+No. Observations:                 365   AIC:                             4292.
+Df Residuals:                     362   BIC:                             4303.
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+=================================================================================
+                    coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------
+const         -3522.6221     38.420    -91.688      0.000   -3598.176   -3447.068
+T_media         345.9264      1.396    247.748      0.000     343.181     348.672
+P_total_t_dia     3.2781      0.009    366.842      0.000       3.261       3.296
+==============================================================================
+Omnibus:                        5.793   Durbin-Watson:                   1.820
+Prob(Omnibus):                  0.055   Jarque-Bera (JB):                5.694
+Skew:                           0.270   Prob(JB):                       0.0580
+Kurtosis:                       2.712   Cond. No.                     1.53e+04
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 1.53e+04. This might indicate that there are
+strong multicollinearity or other numerical problems.

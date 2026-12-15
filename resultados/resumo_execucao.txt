@@ -1,0 +1,61 @@
+RESUMO DA EXECUÇÃO - SIMULADOR DA CENTRAL DE ÁGUA GELADA (CAG)
+Data/hora: 12/12/2026 00:11:13
+Planilha original: Dados_CAG_8760h_Completo.xlsx | SHA-256 antes e depois IGUAIS (planilha NÃO foi modificada)
+  ff25d01d7d4cb6e4afbb72954e559f807628768c0f4398551cfc3c6ba0ad2b37
+
+TABELA COMPARATIVA ANUAL (B = apenas horas atendidas, NÃO comparável ao anual das demais)
+      Estrategia  Horas_atendidas  Pct_horas_atendidas  Horas_nao_atendidas  Pct_horas_nao_atendidas Atende_100pct_da_demanda  Consumo_MWh   Custo_R$  Economia_energetica_MWh  Economia_energetica_pct  Economia_financeira_R$  Economia_financeira_pct  Potencia_media_kWe  Potencia_maxima_kWe
+  A - Sequencial             8760               100.00                    0                     0.00                      Sim      3931.53 2814921.96                     0.00                     0.00                    0.00                     0.00              448.81               736.78
+ B - Igualitária             7939                90.63                  821                     9.37                      NÃO      3066.41 2168498.95                      NaN                      NaN                     NaN                      NaN              386.25               576.00
+C - Proporcional             8760               100.00                    0                     0.00                      Sim      3753.84 2676809.76                   177.69                     4.52               138112.19                     4.91              428.52               703.27
+   D - Otimizada             8760               100.00                    0                     0.00                      Sim      3412.54 2448073.76                   518.99                    13.20               366848.20                    13.03              389.56               699.87
+
+ESTRATÉGIA B - ATENDIMENTO E CONSUMO NAS HORAS VIÁVEIS
+                                                       Indicador      Valor      Unidade
+                                             Horas atendidas (B)    7939.00            h
+                                   Percentual de horas atendidas      90.63            %
+                  Horas NÃO atendidas (sem divisão igual viável)     821.00            h
+                               Percentual de horas não atendidas       9.37            %
+                    Carga térmica mínima nas horas não atendidas    3516.86          kWt
+                                Energia térmica demandada no ano   21427.08 MWh térmicos
+                             Energia térmica NÃO entregue pela B    3039.82 MWh térmicos
+                      Percentual da energia térmica não entregue      14.19            %
+                       Consumo elétrico da B nas horas atendidas    3066.41          MWh
+                                  Custo da B nas horas atendidas 2168498.95           R$
+                   Consumo da A nessas MESMAS horas (referência)    3387.57          MWh
+                     Custo da A nessas MESMAS horas (referência) 2398864.77           R$
+Consumo da B nas horas atendidas - consumo da A nas mesmas horas    -321.16          MWh
+    Custo da B nas horas atendidas - custo da A nas mesmas horas -230365.82           R$
+
+COMPARAÇÃO NAS HORAS COMUNS (as 4 estratégias atendem a demanda)
+      Estrategia  Horas_comuns  Pct_do_ano  Consumo_MWh   Custo_R$  Economia_energetica_MWh  Economia_energetica_pct  Economia_financeira_R$  Economia_financeira_pct
+  A - Sequencial          7939       90.63      3387.57 2398864.77                     0.00                     0.00                    0.00                     0.00
+ B - Igualitária          7939       90.63      3066.41 2168498.95                   321.16                     9.48               230365.82                     9.60
+C - Proporcional          7939       90.63      3250.68 2292177.28                   136.89                     4.04               106687.49                     4.45
+   D - Otimizada          7939       90.63      2924.79 2075431.08                   462.78                    13.66               323433.69                    13.48
+
+LINHA DE BASE (ajuste horário): E_base = -138.9487 +14.2454 x T_ext +3.2276 x P_prod
+          Termo  Coeficiente  Erro_padrao  Estatistica_t  P_valor  IC95_inferior  IC95_superior             Unidade Significativo_5pct
+Intercepto (b0)   -138.94872      0.82428     -168.57079      0.0     -140.56449     -137.33295               kWh/h                Sim
+     T_ext (b1)     14.24541      0.03458      411.91438      0.0       14.17761       14.31320          kWh/(°C·h)                Sim
+    P_prod (b2)      3.22765      0.00631      511.42496      0.0        3.21528        3.24002 kWh/(t/h·h) = kWh/t                Sim
+{'n_observacoes': 8760, 'R2': 0.9876, 'R2_ajustado': 0.9876, 'Erro_padrao_da_regressao': 15.5557, 'Estatistica_F': 347838.9957, 'P_valor_F': 0.0, 'Durbin_Watson': 1.7257}
+
+SENSIBILIDADE
+                 Cenario       Estrategia  Consumo_MWh   Custo_R$  Economia_fin_horas_comuns_R$  Economia_fin_horas_comuns_pct
+                Original   A - Sequencial      3931.53 2814921.96                          0.00                           0.00
+                Original  B - Igualitária      3066.41 2168498.95                     230365.82                           9.60
+                Original C - Proporcional      3753.84 2676809.76                     106687.49                           4.45
+                Original    D - Otimizada      3412.54 2448073.76                     323433.69                          13.48
+          A: tarifa +10%   A - Sequencial      3931.53 3096414.15                          0.00                           0.00
+          A: tarifa +10%  B - Igualitária      3066.41 2385348.85                     253402.40                           9.60
+          A: tarifa +10% C - Proporcional      3753.84 2944490.74                     117356.24                           4.45
+          A: tarifa +10%    D - Otimizada      3412.54 2692881.13                     355777.06                          13.48
+B: COP do Chiller 1 -10%   A - Sequencial      4124.01 2948908.27                          0.00                           0.00
+B: COP do Chiller 1 -10%  B - Igualitária      3093.74 2185442.55                     333220.08                          13.23
+B: COP do Chiller 1 -10% C - Proporcional      3849.08 2744517.80                     168355.56                           6.68
+B: COP do Chiller 1 -10%    D - Otimizada      3413.07 2448407.72                     442906.12                          17.58
+B: COP do Chiller 1 -10% D sem reotimizar      3414.99 2449615.37                     441715.53                          17.54
+
+TESTES AUTOMÁTICOS: 44 OK, 0 FALHA(S), 4 informativos (detalhes em validacao_03_testes_automaticos.csv)
+Tempo de execução até aqui: 146.2 s

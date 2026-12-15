@@ -1,0 +1,49 @@
+﻿Teste;Resultado;Detalhe
+COP do Chiller 1 em PLR=0,5 (à mão: 5,2);OK;calculado = 5.200000
+Potência do Chiller 1 em PLR=0,5 (à mão: 101,4476 kWe);OK;calculado = 101.447596 kWe
+COP do Chiller 3 em PLR=0,8 (à mão: 6,472);OK;calculado = 6.472000
+Capacidades em kWt = TR x 3,51685;OK;[1055.055, 1758.425, 2461.795] kWt
+COP do modelo x tabela da planilha;INFORMATIVO;"planilha sem valores calculados salvos (apenas fórmulas); comparação não aplicável"
+[A - Sequencial] soma das cargas dos chillers = demanda;OK;maior erro = 4.55e-13 kWt em 8760 h atendidas
+[A - Sequencial] PLR dos ligados entre 20% e 100%;OK;"PLR mín = 0.200000; máx = 1.000000"
+"[A - Sequencial] desligado => carga = 0 e potência = 0; ligado => carga > 0";OK;
+[A - Sequencial] no máximo 2 partidas/dia por chiller (recontagem independente);OK;máximo por dia: {'C1': 1, 'C2': 1, 'C3': 1}
+[A - Sequencial] coluna Partida_Ci coincide com a recontagem independente;OK;357 partidas no ano
+[A - Sequencial] tarifa horária correta (recalculada pelo calendário);OK;
+[A - Sequencial] custo anual = soma(potência x tarifa horária x 1 h);OK;R$ 2,814,921.96
+[A - Sequencial] sem valores negativos, NaN ou COP inválido;OK;COP mín = 4.721
+[B - Igualitária] soma das cargas dos chillers = demanda;OK;maior erro = 4.55e-13 kWt em 7939 h atendidas
+[B - Igualitária] PLR dos ligados entre 20% e 100%;OK;"PLR mín = 0.201019; máx = 0.999986"
+"[B - Igualitária] desligado => carga = 0 e potência = 0; ligado => carga > 0";OK;
+[B - Igualitária] no máximo 2 partidas/dia por chiller (recontagem independente);OK;máximo por dia: {'C1': 1, 'C2': 2, 'C3': 1}
+[B - Igualitária] coluna Partida_Ci coincide com a recontagem independente;OK;777 partidas no ano
+[B - Igualitária] tarifa horária correta (recalculada pelo calendário);OK;
+[B - Igualitária] custo anual = soma(potência x tarifa horária x 1 h);OK;R$ 2,168,498.95
+[B - Igualitária] sem valores negativos, NaN ou COP inválido;OK;COP mín = 4.734
+[C - Proporcional] soma das cargas dos chillers = demanda;OK;maior erro = 9.09e-13 kWt em 8760 h atendidas
+[C - Proporcional] PLR dos ligados entre 20% e 100%;OK;"PLR mín = 0.200092; máx = 0.999711"
+"[C - Proporcional] desligado => carga = 0 e potência = 0; ligado => carga > 0";OK;
+[C - Proporcional] no máximo 2 partidas/dia por chiller (recontagem independente);OK;máximo por dia: {'C1': 1, 'C2': 1, 'C3': 2}
+[C - Proporcional] coluna Partida_Ci coincide com a recontagem independente;OK;192 partidas no ano
+[C - Proporcional] tarifa horária correta (recalculada pelo calendário);OK;
+[C - Proporcional] custo anual = soma(potência x tarifa horária x 1 h);OK;R$ 2,676,809.76
+[C - Proporcional] sem valores negativos, NaN ou COP inválido;OK;COP mín = 4.432
+[D - Otimizada] soma das cargas dos chillers = demanda;OK;maior erro = 4.55e-13 kWt em 8760 h atendidas
+[D - Otimizada] PLR dos ligados entre 20% e 100%;OK;"PLR mín = 0.200000; máx = 1.000000"
+"[D - Otimizada] desligado => carga = 0 e potência = 0; ligado => carga > 0";OK;
+[D - Otimizada] no máximo 2 partidas/dia por chiller (recontagem independente);OK;máximo por dia: {'C1': 2, 'C2': 2, 'C3': 2}
+[D - Otimizada] coluna Partida_Ci coincide com a recontagem independente;OK;827 partidas no ano
+[D - Otimizada] tarifa horária correta (recalculada pelo calendário);OK;
+[D - Otimizada] custo anual = soma(potência x tarifa horária x 1 h);OK;R$ 2,448,073.76
+[D - Otimizada] sem valores negativos, NaN ou COP inválido;OK;COP mín = 4.432
+[B] cargas IGUAIS (em kWt) entre os chillers ligados;OK;maior diferença = 0.00e+00 kWt
+[B] horas sem divisão igual viável = horas não atendidas por 'sem_arranjo_viavel';OK;"cálculo independente = 821 h; carga mínima nessas horas = 3516.86 kWt"
+[B] horas não atendidas por limite de partidas;INFORMATIVO;0 h
+[C] mesmo PLR entre os chillers ligados;OK;maior diferença = 1.11e-16
+[A - Sequencial] atende 100% das 8.760 h;OK;0 h não atendidas
+[C - Proporcional] atende 100% das 8.760 h;OK;0 h não atendidas
+[D - Otimizada] atende 100% das 8.760 h;OK;0 h não atendidas
+[D] Nelder-Mead não é pior que a busca em grade (passo 1% de PLR);OK;maior (P_NM - P_grade) = 5.68e-14 kWe em 12 horas x 4 conjuntos
+[D] Nelder-Mead não é pior que o SLSQP do SciPy (tolerância 0,01 kWe);OK;maior (P_NM - P_SLSQP) = 1.01e-11 kWe (valor negativo = NM achou potência menor que o SLSQP)
+Estratégia de menor consumo nas horas comuns (resultado, não pressuposto);INFORMATIVO;"D - Otimizada com 2,924.8 MWh; todas: A=3,387.6; B=3,066.4; C=3,250.7; D=2,924.8"
+D consome menos que A, B e C nas horas comuns (resultado da simulação);INFORMATIVO;VERIFICADO pelos resultados
